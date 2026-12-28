@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3565c3" />
+    <meta name="description" content="An interactive browser OS concept based on my PrismOS Google Slides design." />
+    <title>PrismOS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="screen" class="screen boot-screen" aria-live="polite">
+      <section id="boot" class="lock-layer boot-layer">
+        <div class="clock-block"><div class="date-label" id="boot-date"></div><div class="clock-time" id="boot-clock"></div></div>
+        <p class="hint">Press <kbd>Ctrl</kbd> or click to unlock</p>
+      </section>
+      <section id="login" class="lock-layer login-layer hidden">
+        <div class="login-card">
+          <div class="avatar">P</div>
+          <h1>PrismOS</h1>
+          <p>Welcome back</p>
+          <form id="login-form">
+            <label class="sr-only" for="password">Password</label>
+            <input id="password" type="password" placeholder="Enter password" autocomplete="off" />
+            <button class="primary-button" type="submit">Unlock <span aria-hidden="true">↗</span></button>
+            <div class="form-error" id="login-error"></div>
+          </form>
+          <button class="text-button" id="skip-login" type="button">Continue to desktop</button>
+        </div>
+        <div class="login-date" id="login-date"></div>
+      </section>
+      <section id="desktop" class="desktop hidden">
+        <header class="topbar">
+          <button class="brand-button" id="launcher-button" aria-label="Open app launcher"><span class="prism-mark">✦</span><span>PrismOS</span></button>
+          <div class="topbar-center" id="active-app">Desktop</div>
+          <div class="topbar-right"><span id="top-clock"></span><button class="status-button" id="power-button" aria-label="Lock screen">◉</button></div>
+        </header>
+        <div class="desktop-welcome"><div class="welcome-time" id="desktop-clock"></div><div class="welcome-date" id="desktop-date"></div></div>
+        <div id="window-layer" class="window-layer"></div>
+        <div id="launcher" class="launcher hidden">
+          <div class="launcher-title">Your apps</div>
+          <div class="launcher-grid">
+            <button data-app="files"><span class="app-icon folder-icon">▰</span>Files</button>
+            <button data-app="notes"><span class="app-icon notes-icon">▤</span>Notes</button>
+            <button data-app="settings"><span class="app-icon settings-icon">⚙</span>Settings</button>
+            <button data-app="about"><span class="app-icon about-icon">✦</span>About PrismOS</button>
+          </div>
+        </div>
+        <nav class="dock" aria-label="App dock">
+          <button class="dock-app" data-app="files" aria-label="Open Files"><span class="dock-icon folder-icon">▰</span></button>
+          <button class="dock-app" data-app="notes" aria-label="Open Notes"><span class="dock-icon notes-icon">▤</span></button>
+          <button class="dock-app" data-app="settings" aria-label="Open Settings"><span class="dock-icon settings-icon">⚙</span></button>
+          <span class="dock-divider"></span>
+          <button class="dock-app" id="dock-launcher" aria-label="Open app launcher"><span class="dock-icon prism-mark">✦</span></button>
+        </nav>
+        <div class="toast" id="toast" role="status"></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
